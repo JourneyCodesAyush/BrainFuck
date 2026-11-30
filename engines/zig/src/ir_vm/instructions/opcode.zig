@@ -11,4 +11,4 @@ pub const OpCode: type = enum {
 };
 
 /// Represents an instruction with an opcode and its associated argument.
-pub const Instructions: type = struct { opcode: OpCode, argument: i32 };
+pub const Instruction: type = struct { opcode: OpCode, argument: i32 };

@@ -171,7 +171,7 @@ pub const Runner = struct {
     /// Parses, optimizes, and executes the current source using the IR virtual machine.
     fn runByteCodeVirtualMachine(self: *Runner) errors.Errors!void {
         self.prs.setSource(self.source);
-        const instr: []instruction.Instructions = try self.prs.parse();
+        const instr: []instruction.Instruction = try self.prs.parse();
         self.optimize.setRaw(instr);
         const optimized = try self.optimize.optimize();
         self.vir_mac.setInstructions(optimized);

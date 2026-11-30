@@ -12,7 +12,7 @@ pub const VirtualMachine: type = struct {
     io: std.Io,
     reader: *std.Io.Reader,
     writer: *std.Io.Writer,
-    instructions: []instruction.Instructions,
+    instructions: []instruction.Instruction,
     memory: [max_size]u8,
     ip: usize,
     memory_pointer: usize,
@@ -27,7 +27,7 @@ pub const VirtualMachine: type = struct {
         @memset(&self.memory, 0);
     }
 
-    pub fn setInstructions(self: *VirtualMachine, instructions: []instruction.Instructions) void {
+    pub fn setInstructions(self: *VirtualMachine, instructions: []instruction.Instruction) void {
         self.instructions = instructions;
         self.ip = 0;
         self.memory_pointer = 0;
@@ -44,7 +44,7 @@ pub const VirtualMachine: type = struct {
 
     /// Executes instructions until the instruction sequence is exhausted.
     pub fn run(self: *VirtualMachine) errors.Errors!void {
-        var instr: instruction.Instructions = undefined;
+        var instr: instruction.Instruction = undefined;
         var advanced: bool = undefined;
 
         while (self.ip < self.instructions.len) {

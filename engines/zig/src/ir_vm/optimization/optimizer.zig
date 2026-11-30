@@ -7,19 +7,19 @@ const max_move: i32 = @import("../virtual-machine/vm.zig").max_size;
 
 /// Optimizes the parsed instruction sequence before execution by the virtual machine.
 pub const Optimizer: type = struct {
-    raw: []instruction.Instructions,
-    optimized: std.ArrayList(instruction.Instructions) = .empty,
+    raw: []instruction.Instruction,
+    optimized: std.ArrayList(instruction.Instruction) = .empty,
     loop_stack: std.ArrayList(usize) = .empty,
 
     allocator: std.mem.Allocator,
 
     pub fn init(self: *Optimizer, allocator: std.mem.Allocator) !void {
         self.allocator = allocator;
-        self.optimized = try std.ArrayList(instruction.Instructions).initCapacity(self.allocator, 1024);
+        self.optimized = try std.ArrayList(instruction.Instruction).initCapacity(self.allocator, 1024);
         self.loop_stack = try std.ArrayList(usize).initCapacity(self.allocator, 1024);
     }
 
-    pub fn setRaw(self: *Optimizer, raw: []instruction.Instructions) void {
+    pub fn setRaw(self: *Optimizer, raw: []instruction.Instruction) void {
         self.raw = raw;
         self.resetState();
     }
@@ -31,7 +31,7 @@ pub const Optimizer: type = struct {
 
     /// Combines consecutive arithmetic and memory movement instructions,
     /// then recalculates loop jump destinations.
-    pub fn optimize(self: *Optimizer) errors.Errors![]instruction.Instructions {
+    pub fn optimize(self: *Optimizer) errors.Errors![]instruction.Instruction {
         for (self.raw) |curr| {
             if (self.optimized.items.len != 0) {
                 const last = self.optimized.items[self.optimized.items.len - 1];

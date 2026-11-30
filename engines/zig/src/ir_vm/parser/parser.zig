@@ -9,7 +9,7 @@ const errors = @import("../../errors/error.zig");
 pub const Parser = struct {
     current: usize,
     source: []const u8,
-    array: std.ArrayList(instruction.Instructions),
+    array: std.ArrayList(instruction.Instruction),
     loop_stack: std.ArrayList(usize),
 
     allocator: std.mem.Allocator,
@@ -18,7 +18,7 @@ pub const Parser = struct {
         self.source = source;
         self.allocator = allocator;
         self.current = 0;
-        self.array = try std.ArrayList(instruction.Instructions).initCapacity(self.allocator, 1024);
+        self.array = try std.ArrayList(instruction.Instruction).initCapacity(self.allocator, 1024);
         self.loop_stack = try std.ArrayList(usize).initCapacity(self.allocator, 256);
     }
 
@@ -33,7 +33,7 @@ pub const Parser = struct {
     }
 
     /// Parses the source and returns the generated instruction sequence.
-    pub fn parse(self: *Parser) errors.Errors![]instruction.Instructions {
+    pub fn parse(self: *Parser) errors.Errors![]instruction.Instruction {
         self.resetState();
         while (self.current < self.source.len) {
             switch (self.source[self.current]) {
@@ -75,8 +75,8 @@ pub const Parser = struct {
         return self.array.items;
     }
 
-    fn emitByte(opcode: instruction.OpCode, argument: i32) instruction.Instructions {
-        return instruction.Instructions{ .opcode = opcode, .argument = argument };
+    fn emitByte(opcode: instruction.OpCode, argument: i32) instruction.Instruction {
+        return instruction.Instruction{ .opcode = opcode, .argument = argument };
     }
 
     fn advance(self: *Parser) void {
