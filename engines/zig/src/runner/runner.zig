@@ -83,12 +83,12 @@ pub const Runner = struct {
                 switch (self.mode) {
                     Mode.CHAR => {
                         self.runCharInterpreter() catch |err| {
-                            handleError(err);
+                            errors.handleError(err);
                         };
                     },
                     Mode.IR => {
                         self.runByteCodeVirtualMachine() catch |err| {
-                            handleError(err);
+                            errors.handleError(err);
                         };
                     },
                 }
@@ -149,17 +149,6 @@ pub const Runner = struct {
 
         std.debug.print("\n\nStart with this 'Hello World' program\n", .{});
         std.debug.print("++++++++++[>+++++++>++++++++++>+++>+<<<<-]>++.>+.+++++++..+++.>++.<<+++++++++++++++.>.+++.------.--------.>+.>\n\n", .{});
-    }
-
-    fn handleError(err: errors.Errors) void {
-        switch (err) {
-            errors.Errors.IOError => std.debug.print("IOError", .{}),
-            errors.Errors.OutOfMemory => std.debug.print("OutOfMemory", .{}),
-            errors.Errors.ParseError => std.debug.print("ParseError", .{}),
-            errors.Errors.UnbalancedClosingBracket => std.debug.print("UnbalancedClosingBracket", .{}),
-            errors.Errors.UnbalancedOpeningBracket => std.debug.print("UnbalancedOpeningBracket", .{}),
-            errors.Errors.WriteFailedError => std.debug.print("WriteFailed", .{}),
-        }
     }
 
     /// Executes the current source using the character-based interpreter.

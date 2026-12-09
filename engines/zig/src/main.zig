@@ -8,18 +8,6 @@ const errors = @import("./errors/error.zig");
 
 const runner = @import("./runner/runner.zig");
 
-/// Prints an error message to standard error.
-fn handleError(err: errors.Errors) void {
-    switch (err) {
-        errors.Errors.IOError => std.debug.print("IOError", .{}),
-        errors.Errors.OutOfMemory => std.debug.print("OutOfMemory", .{}),
-        errors.Errors.ParseError => std.debug.print("ParseError", .{}),
-        errors.Errors.UnbalancedClosingBracket => std.debug.print("UnbalancedClosingBracket", .{}),
-        errors.Errors.UnbalancedOpeningBracket => std.debug.print("UnbalancedOpeningBracket", .{}),
-        errors.Errors.WriteFailedError => std.debug.print("WriteFailedError", .{}),
-    }
-}
-
 /// Initializes the application, processes CLI arguments, and starts the runner.
 pub fn main(init: std.process.Init) !void {
     const allocator = init.arena.allocator();
@@ -39,7 +27,7 @@ pub fn main(init: std.process.Init) !void {
     const stdin_reader = &stdin_file_reader.interface;
 
     const args = init.minimal.args.toSlice(allocator) catch {
-        handleError(errors.Errors.IOError);
+        errors.handleError(errors.Errors.IOError);
         return errors.Errors.IOError;
     };
 
@@ -73,11 +61,11 @@ pub fn main(init: std.process.Init) !void {
     rnr.setMode(mode);
     if (filename.len != 0) {
         rnr.runFromFile(filename) catch |err| {
-            handleError(err);
+            errors.handleError(err);
         };
     } else {
         rnr.runRepl() catch |err| {
-            handleError(err);
+            errors.handleError(err);
         };
     }
 }
