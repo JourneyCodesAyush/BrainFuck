@@ -27,7 +27,7 @@ pub fn main(init: std.process.Init) !void {
     const stdin_reader = &stdin_file_reader.interface;
 
     const args = init.minimal.args.toSlice(allocator) catch {
-        errors.handleError(errors.Errors.IOError);
+        errors.printError(errors.Errors.IOError);
         return errors.Errors.IOError;
     };
 
@@ -61,11 +61,11 @@ pub fn main(init: std.process.Init) !void {
     rnr.setMode(mode);
     if (filename.len != 0) {
         rnr.runFromFile(filename) catch |err| {
-            errors.handleError(err);
+            errors.printError(err);
         };
     } else {
         rnr.runRepl() catch |err| {
-            errors.handleError(err);
+            errors.printError(err);
         };
     }
 }

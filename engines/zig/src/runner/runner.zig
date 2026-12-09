@@ -83,12 +83,12 @@ pub const Runner = struct {
                 switch (self.mode) {
                     Mode.CHAR => {
                         self.runCharInterpreter() catch |err| {
-                            errors.handleError(err);
+                            errors.printError(err);
                         };
                     },
                     Mode.IR => {
                         self.runByteCodeVirtualMachine() catch |err| {
-                            errors.handleError(err);
+                            errors.printError(err);
                         };
                     },
                 }

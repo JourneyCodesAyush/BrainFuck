@@ -5,7 +5,7 @@ const std = @import("std");
 pub const Errors = error{ UnbalancedOpeningBracket, UnbalancedClosingBracket, OutOfMemory, IOError, ParseError, WriteFailedError };
 
 /// Prints an error message to standard error.
-pub fn handleError(err: Errors) void {
+pub fn printError(err: Errors) void {
     switch (err) {
         Errors.IOError => std.debug.print("IOError", .{}),
         Errors.OutOfMemory => std.debug.print("OutOfMemory", .{}),
