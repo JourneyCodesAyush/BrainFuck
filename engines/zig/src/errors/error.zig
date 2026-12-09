@@ -7,11 +7,11 @@ pub const Errors = error{ UnbalancedOpeningBracket, UnbalancedClosingBracket, Ou
 /// Prints an error message to standard error.
 pub fn printError(err: Errors) void {
     switch (err) {
-        Errors.IOError => std.debug.print("IOError", .{}),
-        Errors.OutOfMemory => std.debug.print("OutOfMemory", .{}),
-        Errors.ParseError => std.debug.print("ParseError", .{}),
-        Errors.UnbalancedClosingBracket => std.debug.print("UnbalancedClosingBracket", .{}),
-        Errors.UnbalancedOpeningBracket => std.debug.print("UnbalancedOpeningBracket", .{}),
-        Errors.WriteFailedError => std.debug.print("WriteFailedError", .{}),
+        Errors.IOError => std.debug.print("IOError\n", .{}),
+        Errors.OutOfMemory => std.debug.print("OutOfMemory\n", .{}),
+        Errors.ParseError => std.debug.print("ParseError\n", .{}),
+        Errors.UnbalancedClosingBracket => std.debug.print("UnbalancedClosingBracket\n", .{}),
+        Errors.UnbalancedOpeningBracket => std.debug.print("UnbalancedOpeningBracket\n", .{}),
+        Errors.WriteFailedError => std.debug.print("WriteFailedError\n", .{}),
     }
 }
